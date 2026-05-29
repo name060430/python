@@ -1,0 +1,35 @@
+def get_numbers():
+    num1 = float(input("Enter 1st number: "))
+    num2 = float(input("Enter 2nd number: "))
+    return num1, num2
+
+def calculate(num1, num2, choice):
+    if choice == 1:
+        return f"Sum = {num1 + num2}"
+    elif choice == 2:
+        return f"Difference = {num1 - num2}"
+    elif choice == 3:
+        return f"Product = {num1 * num2}"
+    elif choice == 4:
+        if num2 == 0:
+            return "Error: cannot divide by zero"
+        return f"Result = {num1 / num2}"
+    else:
+        return "Invalid choice"
+
+def show_menu():
+    print("\n1. Add\n2. Subtract\n3. Multiply\n4. Divide\n5. Exit")
+
+# Main program
+print("Welcome to calculator")
+name = input("Your name: ")
+print(f"Hey {name}!")
+
+while True:
+    show_menu()
+    choice = int(input("Choice: "))
+    if choice == 5:
+        print("Bye!")
+        break
+    num1, num2 = get_numbers()
+    print(calculate(num1, num2, choice))
